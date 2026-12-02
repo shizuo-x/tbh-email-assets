@@ -1,0 +1,8 @@
+state.json
+sent.log
+captured/
+test-list.csv
+test_smtp_sink.py
+*.eml
+sink.log
+__pycache__/
