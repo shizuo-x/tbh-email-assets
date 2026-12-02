@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Brand Hive — Email Design Preview</title>
+<style>
+  :root{
+    --yellow:#FBBF2D;
+    --ink:#111;
+    --muted:#6b7280;
+    --line:#e5e7eb;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;padding:0;background:transparent;
+    font-family:Inter,Segoe UI,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+  }
+  .head{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;
+    padding:4px 0 14px 0;border-bottom:1px solid var(--line);margin-bottom:16px;
+  }
+  .head h1{font-size:18px;margin:0;font-weight:700;letter-spacing:-.2px}
+  .head p{margin:0;font-size:13px;color:var(--muted)}
+  .tabs{display:flex;gap:6px;margin-left:auto}
+  .tab{
+    font-size:12px;padding:6px 12px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--line);background:transparent;color:var(--muted);
+  }
+  .tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .stage{
+    display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;
+  }
+  .col{min-width:0}
+  .col.desk{flex:1 1 620px}
+  .col.mob{flex:0 0 400px}
+  .label{
+    font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:8px;font-weight:600;
+  }
+  .frame{
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    background:#f4f4f4;
+  }
+  iframe{border:0;display:block;width:100%;background:#f4f4f4}
+  .desk iframe{height:1190px}
+  .mob .frame{width:400px;margin:0 auto}
+  .mob iframe{width:400px;height:1500px}
+  .note{
+    font-size:12px;color:var(--muted);line-height:1.6;
+    margin-top:14px;padding-top:12px;border-top:1px solid var(--line);
+  }
+  .note b{color:var(--ink)}
+  @media (max-width:900px){
+    .col.mob{flex:1 1 100%}
+    .mob .frame{width:100%}
+    .mob iframe{width:100%}
+  }
+</style>
+</head>
+<body>
+  <div class="head">
+    <div>
+      <h1>TBH creative intro</h1>
+      <p>Subject: <b>Feeling moody about your brand strategy?</b> — clickable preview</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Preview mode">
+      <button class="tab" role="tab" aria-selected="true" onclick="setMode('images')">With images</button>
+      <button class="tab" role="tab" aria-selected="false" onclick="setMode('alt')">Text-only fallback</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="col desk">
+      <div class="label">Desktop · 600px</div>
+      <div class="frame"><iframe id="desk" src="email.local.html" title="Desktop preview"></iframe></div>
+    </div>
+    <div class="col mob">
+      <div class="label">Mobile · 390px</div>
+      <div class="frame"><iframe id="mob" src="email.local.html" title="Mobile preview"></iframe></div>
+    </div>
+  </div>
+
+  <p class="note">
+    <b>Text-only fallback</b> shows exactly what a subscriber sees in an inbox with images
+    blocked — roughly 40% of first opens. The headline still reads because the important
+    words are live text, but the <b>DON'T WORRY</b> and <b>Our Creative Services</b>
+    headings are PNGs, so they vanish there. Worth turning into real text before the real send.
+  </p>
+
+<script>
+function setMode(mode){
+  var src = mode === 'alt' ? 'email.noimages.html' : 'email.local.html';
+  document.getElementById('desk').src = src;
+  document.getElementById('mob').src = src;
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.setAttribute('aria-selected', String(t.textContent.toLowerCase().indexOf(mode === 'alt' ? 'text' : 'images') > -1));
+  });
+}
+</script>
+</body>
+</html>
