@@ -212,9 +212,9 @@ def main() -> None:
     user = a.user or cfg["from"] or SENDER_EMAIL
     from_addr = a.from_addr or cfg["from"] or user
     password = os.environ.get("SMTP_PASSWORD", "")
-    if not password and not a.no_auth:
-        print("SMTP_PASSWORD is not set.")
-        print("Run:  read -rsp 'SMTP password: ' SMTP_PASSWORD; echo; export SMTP_PASSWORD")
+    if not password and a.send and not a.no_auth:
+        print("SMTP_PASSWORD is not set (needed for a real send).")
+        print("Run:  read -rsp 'App password: ' SMTP_PASSWORD; echo; export SMTP_PASSWORD")
         sys.exit(2)
 
     html = HTML_FILE.read_text(encoding="utf-8")
